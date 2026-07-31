@@ -12,7 +12,10 @@
         "title": "Herramientas de desarrollador",
         "description": "Elige la subpágina deseada.",
         "data": {
-          "template_item": "Subpágina"
+          "template_item": "Subpágina",
+          "tab_title": "Título en la barra lateral",
+          "icon": "Icono",
+          "require_admin": "Solo administradores"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Editar herramientas de desarrollador",
         "description": "Elige la subpágina deseada.",
         "data": {
-          "template_item": "Subpágina"
+          "template_item": "Subpágina",
+          "tab_title": "Título en la barra lateral",
+          "icon": "Icono",
+          "require_admin": "Solo administradores"
         }
       },
       "edit_custom": {

@@ -12,7 +12,10 @@
         "title": "Entwicklerwerkzeuge",
         "description": "Wähle die gewünschte Unterseite.",
         "data": {
-          "template_item": "Unterseite"
+          "template_item": "Unterseite",
+          "tab_title": "Titel in der Seitenleiste",
+          "icon": "Icon",
+          "require_admin": "Nur für Administratoren"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Entwicklerwerkzeuge bearbeiten",
         "description": "Wähle die gewünschte Unterseite.",
         "data": {
-          "template_item": "Unterseite"
+          "template_item": "Unterseite",
+          "tab_title": "Titel in der Seitenleiste",
+          "icon": "Icon",
+          "require_admin": "Nur für Administratoren"
         }
       },
       "edit_custom": {

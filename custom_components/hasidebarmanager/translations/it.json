@@ -12,7 +12,10 @@
         "title": "Strumenti per sviluppatori",
         "description": "Scegli la sottopagina desiderata.",
         "data": {
-          "template_item": "Sottopagina"
+          "template_item": "Sottopagina",
+          "tab_title": "Titolo nella barra laterale",
+          "icon": "Icona",
+          "require_admin": "Solo amministratori"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Modifica Strumenti per sviluppatori",
         "description": "Scegli la sottopagina desiderata.",
         "data": {
-          "template_item": "Sottopagina"
+          "template_item": "Sottopagina",
+          "tab_title": "Titolo nella barra laterale",
+          "icon": "Icona",
+          "require_admin": "Solo amministratori"
         }
       },
       "edit_custom": {

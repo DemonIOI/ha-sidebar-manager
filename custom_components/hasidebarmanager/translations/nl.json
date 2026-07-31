@@ -12,7 +12,10 @@
         "title": "Ontwikkelaarstools",
         "description": "Kies de gewenste subpagina.",
         "data": {
-          "template_item": "Subpagina"
+          "template_item": "Subpagina",
+          "tab_title": "Titel in zijbalk",
+          "icon": "Pictogram",
+          "require_admin": "Alleen beheerders"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Ontwikkelaarstools bewerken",
         "description": "Kies de gewenste subpagina.",
         "data": {
-          "template_item": "Subpagina"
+          "template_item": "Subpagina",
+          "tab_title": "Titel in zijbalk",
+          "icon": "Pictogram",
+          "require_admin": "Alleen beheerders"
         }
       },
       "edit_custom": {

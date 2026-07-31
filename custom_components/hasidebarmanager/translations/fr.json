@@ -12,7 +12,10 @@
         "title": "Outils de développement",
         "description": "Choisissez la sous-page souhaitée.",
         "data": {
-          "template_item": "Sous-page"
+          "template_item": "Sous-page",
+          "tab_title": "Titre dans la barre latérale",
+          "icon": "Icône",
+          "require_admin": "Administrateurs uniquement"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Modifier les outils de développement",
         "description": "Choisissez la sous-page souhaitée.",
         "data": {
-          "template_item": "Sous-page"
+          "template_item": "Sous-page",
+          "tab_title": "Titre dans la barre latérale",
+          "icon": "Icône",
+          "require_admin": "Administrateurs uniquement"
         }
       },
       "edit_custom": {

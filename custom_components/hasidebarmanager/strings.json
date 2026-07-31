@@ -12,7 +12,10 @@
         "title": "Developer Tools",
         "description": "Choose the desired subpage.",
         "data": {
-          "template_item": "Subpage"
+          "template_item": "Subpage",
+          "tab_title": "Sidebar title",
+          "icon": "Icon",
+          "require_admin": "Administrators only"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Edit Developer Tools",
         "description": "Choose the desired subpage.",
         "data": {
-          "template_item": "Subpage"
+          "template_item": "Subpage",
+          "tab_title": "Sidebar title",
+          "icon": "Icon",
+          "require_admin": "Administrators only"
         }
       },
       "edit_custom": {

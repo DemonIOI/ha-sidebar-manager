@@ -12,7 +12,10 @@
         "title": "Razvojni alati",
         "description": "Odaberite željenu podstranicu.",
         "data": {
-          "template_item": "Podstranica"
+          "template_item": "Podstranica",
+          "tab_title": "Naslov u bočnoj traci",
+          "icon": "Ikona",
+          "require_admin": "Samo administratori"
         }
       },
       "custom": {
@@ -43,7 +46,10 @@
         "title": "Uredi razvojne alate",
         "description": "Odaberite željenu podstranicu.",
         "data": {
-          "template_item": "Podstranica"
+          "template_item": "Podstranica",
+          "tab_title": "Naslov u bočnoj traci",
+          "icon": "Ikona",
+          "require_admin": "Samo administratori"
         }
       },
       "edit_custom": {
