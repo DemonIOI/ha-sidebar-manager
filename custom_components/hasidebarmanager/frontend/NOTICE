@@ -1,0 +1,10 @@
+This product bundles the `custom-sidebar` plugin
+(https://github.com/elchininet/custom-sidebar), version 16.1.0,
+which is licensed under the Apache License, Version 2.0
+(see LICENSE-custom-sidebar.txt in this directory).
+
+The bundled file `custom-sidebar-plugin.js` is the unmodified
+release artifact `custom-sidebar-plugin.js` from
+https://github.com/elchininet/custom-sidebar/releases/tag/v16.1.0
+
+Original copyright (c) elchininet and contributors.

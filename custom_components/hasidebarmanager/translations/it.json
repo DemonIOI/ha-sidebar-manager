@@ -15,7 +15,8 @@
           "template_item": "Sottopagina",
           "tab_title": "Titolo nella barra laterale",
           "icon": "Icona",
-          "require_admin": "Solo amministratori"
+          "require_admin": "Solo amministratori",
+          "sidebar_bottom": "Mostra nel gruppo inferiore"
         }
       },
       "custom": {
@@ -25,7 +26,8 @@
           "tab_title": "Titolo nella barra laterale",
           "url": "URL di destinazione",
           "icon": "Icona",
-          "require_admin": "Solo amministratori"
+          "require_admin": "Solo amministratori",
+          "sidebar_bottom": "Mostra nel gruppo inferiore"
         }
       }
     },
@@ -49,7 +51,8 @@
           "template_item": "Sottopagina",
           "tab_title": "Titolo nella barra laterale",
           "icon": "Icona",
-          "require_admin": "Solo amministratori"
+          "require_admin": "Solo amministratori",
+          "sidebar_bottom": "Mostra nel gruppo inferiore"
         }
       },
       "edit_custom": {
@@ -59,7 +62,8 @@
           "tab_title": "Titolo nella barra laterale",
           "url": "URL di destinazione",
           "icon": "Icona",
-          "require_admin": "Solo amministratori"
+          "require_admin": "Solo amministratori",
+          "sidebar_bottom": "Mostra nel gruppo inferiore"
         }
       }
     }

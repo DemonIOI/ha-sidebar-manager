@@ -15,7 +15,8 @@
           "template_item": "Subpagina",
           "tab_title": "Titel in zijbalk",
           "icon": "Pictogram",
-          "require_admin": "Alleen beheerders"
+          "require_admin": "Alleen beheerders",
+          "sidebar_bottom": "Onderaan tonen"
         }
       },
       "custom": {
@@ -25,7 +26,8 @@
           "tab_title": "Titel in de zijbalk",
           "url": "Doel-URL",
           "icon": "Pictogram",
-          "require_admin": "Alleen beheerders"
+          "require_admin": "Alleen beheerders",
+          "sidebar_bottom": "Onderaan tonen"
         }
       }
     },
@@ -49,7 +51,8 @@
           "template_item": "Subpagina",
           "tab_title": "Titel in zijbalk",
           "icon": "Pictogram",
-          "require_admin": "Alleen beheerders"
+          "require_admin": "Alleen beheerders",
+          "sidebar_bottom": "Onderaan tonen"
         }
       },
       "edit_custom": {
@@ -59,7 +62,8 @@
           "tab_title": "Titel in de zijbalk",
           "url": "Doel-URL",
           "icon": "Pictogram",
-          "require_admin": "Alleen beheerders"
+          "require_admin": "Alleen beheerders",
+          "sidebar_bottom": "Onderaan tonen"
         }
       }
     }

@@ -9,12 +9,14 @@ from homeassistant.helpers.translation import async_get_translations
 from .const import (
     CONF_ICON,
     CONF_REQUIRE_ADMIN,
+    CONF_SIDEBAR_BOTTOM,
     CONF_TAB_TITLE,
     CONF_TEMPLATE_GROUP,
     CONF_TEMPLATE_ITEM,
     CONF_URL,
     DEFAULT_ICON,
     DEFAULT_REQUIRE_ADMIN,
+    DEFAULT_SIDEBAR_BOTTOM,
     DEVTOOLS_TEMPLATES,
     DOMAIN,
     TEMPLATE_GROUP_CUSTOM,
@@ -78,6 +80,10 @@ def _custom_schema(defaults: dict | None = None) -> vol.Schema:
                 CONF_REQUIRE_ADMIN,
                 default=defaults.get(CONF_REQUIRE_ADMIN, DEFAULT_REQUIRE_ADMIN),
             ): selector.BooleanSelector(),
+            vol.Optional(
+                CONF_SIDEBAR_BOTTOM,
+                default=defaults.get(CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM),
+            ): selector.BooleanSelector(),
         }
     )
 
@@ -101,6 +107,10 @@ def _devtools_schema(defaults: dict | None = None) -> vol.Schema:
             vol.Optional(
                 CONF_REQUIRE_ADMIN,
                 default=defaults.get(CONF_REQUIRE_ADMIN, DEFAULT_REQUIRE_ADMIN),
+            ): selector.BooleanSelector(),
+            vol.Optional(
+                CONF_SIDEBAR_BOTTOM,
+                default=defaults.get(CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM),
             ): selector.BooleanSelector(),
         }
     )
@@ -137,6 +147,9 @@ class HASidebarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_REQUIRE_ADMIN,
                 template["require_admin"],
             )
+            sidebar_bottom = user_input.get(
+                CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+            )
 
             unique = f"{DOMAIN}_{key}_{template['url']}"
             await self.async_set_unique_id(unique)
@@ -149,6 +162,7 @@ class HASidebarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_URL: template["url"],
                     CONF_ICON: icon,
                     CONF_REQUIRE_ADMIN: require_admin,
+                    CONF_SIDEBAR_BOTTOM: sidebar_bottom,
                     CONF_TEMPLATE_GROUP: TEMPLATE_GROUP_DEVTOOLS,
                     CONF_TEMPLATE_ITEM: key,
                 },
@@ -159,6 +173,7 @@ class HASidebarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             CONF_TAB_TITLE: "",
             CONF_ICON: DEVTOOLS_TEMPLATES["state"]["icon"],
             CONF_REQUIRE_ADMIN: DEVTOOLS_TEMPLATES["state"]["require_admin"],
+            CONF_SIDEBAR_BOTTOM: DEFAULT_SIDEBAR_BOTTOM,
         }
         return self.async_show_form(
             step_id="developer_tools",
@@ -226,6 +241,9 @@ class HASidebarManagerOptionsFlow(config_entries.OptionsFlow):
                 CONF_URL: template["url"],
                 CONF_ICON: icon,
                 CONF_REQUIRE_ADMIN: require_admin,
+                CONF_SIDEBAR_BOTTOM: user_input.get(
+                    CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+                ),
                 CONF_TEMPLATE_GROUP: TEMPLATE_GROUP_DEVTOOLS,
                 CONF_TEMPLATE_ITEM: key,
             }
@@ -246,6 +264,9 @@ class HASidebarManagerOptionsFlow(config_entries.OptionsFlow):
                 CONF_REQUIRE_ADMIN,
                 template["require_admin"],
             ),
+            CONF_SIDEBAR_BOTTOM: self._config_entry.data.get(
+                CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+            ),
         }
         return self.async_show_form(
             step_id="edit_devtools",
@@ -260,6 +281,9 @@ class HASidebarManagerOptionsFlow(config_entries.OptionsFlow):
                 CONF_URL: user_input[CONF_URL],
                 CONF_ICON: user_input.get(CONF_ICON, DEFAULT_ICON),
                 CONF_REQUIRE_ADMIN: user_input.get(CONF_REQUIRE_ADMIN, DEFAULT_REQUIRE_ADMIN),
+                CONF_SIDEBAR_BOTTOM: user_input.get(
+                    CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+                ),
                 CONF_TEMPLATE_GROUP: TEMPLATE_GROUP_CUSTOM,
             }
             new_data.pop(CONF_TEMPLATE_ITEM, None)
@@ -276,5 +300,8 @@ class HASidebarManagerOptionsFlow(config_entries.OptionsFlow):
             CONF_URL: self._config_entry.data.get(CONF_URL, ""),
             CONF_ICON: self._config_entry.data.get(CONF_ICON, DEFAULT_ICON),
             CONF_REQUIRE_ADMIN: self._config_entry.data.get(CONF_REQUIRE_ADMIN, DEFAULT_REQUIRE_ADMIN),
+            CONF_SIDEBAR_BOTTOM: self._config_entry.data.get(
+                CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+            ),
         }
         return self.async_show_form(step_id="edit_custom", data_schema=_custom_schema(current))

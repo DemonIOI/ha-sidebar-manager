@@ -18,6 +18,7 @@
 - Опциональное ограничение записи только для администраторов
 - Одновременная поддержка нескольких записей
 - Редактирование и удаление записей в любое время
+- Опциональное размещение записи в нижнем блоке боковой панели (Системный)
 
 ---
 
@@ -55,11 +56,26 @@
 
 ---
 
+## Нижний блок боковой панели
+
+По умолчанию HA помещает все пользовательские записи в **верхнюю** группу боковой панели — нижний «Системный блок» (Настройки, Уведомления, Профиль) зарезервирован HA и недоступен через нативный API.
+
+В настройках каждой записи есть переключатель **«Показывать в нижнем блоке»**. Чтобы он работал, интеграция автоматически:
+- подгружает встроенный плагин [custom-sidebar](https://github.com/elchininet/custom-sidebar) (Apache-2.0, встроен в интеграцию — отдельная установка не требуется);
+- поддерживает управляемый блок `extendable_configs.hasidebarmanager` в файле `/config/www/custom-sidebar-config.yaml` (править вручную не нужно).
+
+При включении переключателя запись переносится в нижний блок. Никаких правок `configuration.yaml` не требуется — всё работает «из коробки» после установки интеграции и перезапуска HA.
+
+Если у вас уже установлен `custom-sidebar` отдельно — интеграция обнаружит это и не будет подгружать свою копию, конфликт исключён. В safe mode HA отключает extra-модули, поэтому фича временно не работает (как и весь `custom-sidebar`).
+
+---
+
 ## Примечания
 
 - Работает только с внутренними ссылками Home Assistant (например, `/lovelace/0`, `/developer-tools/state`)
 - Внешние URL не поддерживаются
 - Протестировано с Home Assistant 2026.5 и 2026.6
+- Для переноса в нижний блок требуется `ruamel.yaml` (ставится автоматически)
 
 ---
 
@@ -90,6 +106,7 @@ A custom Home Assistant integration that lets you add any internal HA page as it
 - Optionally restrict entries to administrators only
 - Multiple entries supported simultaneously
 - Entries can be edited or deleted at any time
+- Optionally place an entry in the bottom (system) sidebar group
 
 ---
 
@@ -127,11 +144,26 @@ Each entry will appear in the sidebar immediately. To edit, click "Configure" on
 
 ---
 
+## Bottom sidebar group
+
+By default HA places every custom entry in the **upper** sidebar group — the lower "system" block (Settings, Notifications, Profile) is reserved by HA and not reachable through the native API.
+
+Each entry has a **"Show in bottom group"** toggle. To make it work, the integration automatically:
+- loads the bundled [custom-sidebar](https://github.com/elchininet/custom-sidebar) plugin (Apache-2.0, bundled — no separate install);
+- maintains a managed `extendable_configs.hasidebarmanager` block in `/config/www/custom-sidebar-config.yaml` (no manual editing).
+
+Turning the toggle on moves the entry into the bottom group. No `configuration.yaml` edits are required — everything works out of the box after installing the integration and restarting HA.
+
+If you already have `custom-sidebar` installed separately, the integration detects it and skips its own copy — no conflict. In HA safe mode extra modules are disabled, so the feature is temporarily inactive (as is `custom-sidebar` itself).
+
+---
+
 ## Notes
 
 - Only works with internal Home Assistant URLs (e.g. `/lovelace/0`, `/developer-tools/state`)
 - External URLs are not supported
 - Tested with Home Assistant 2026.5 and 2026.6
+- Moving entries to the bottom group requires `ruamel.yaml` (installed automatically)
 
 ---
 

@@ -15,7 +15,8 @@
           "template_item": "Podstranica",
           "tab_title": "Naslov u bočnoj traci",
           "icon": "Ikona",
-          "require_admin": "Samo administratori"
+          "require_admin": "Samo administratori",
+          "sidebar_bottom": "Prikaži u donjoj grupi"
         }
       },
       "custom": {
@@ -25,7 +26,8 @@
           "tab_title": "Naslov u bočnoj traci",
           "url": "Ciljna URL adresa",
           "icon": "Ikona",
-          "require_admin": "Samo administratori"
+          "require_admin": "Samo administratori",
+          "sidebar_bottom": "Prikaži u donjoj grupi"
         }
       }
     },
@@ -49,7 +51,8 @@
           "template_item": "Podstranica",
           "tab_title": "Naslov u bočnoj traci",
           "icon": "Ikona",
-          "require_admin": "Samo administratori"
+          "require_admin": "Samo administratori",
+          "sidebar_bottom": "Prikaži u donjoj grupi"
         }
       },
       "edit_custom": {
@@ -59,7 +62,8 @@
           "tab_title": "Naslov u bočnoj traci",
           "url": "Ciljna URL adresa",
           "icon": "Ikona",
-          "require_admin": "Samo administratori"
+          "require_admin": "Samo administratori",
+          "sidebar_bottom": "Prikaži u donjoj grupi"
         }
       }
     }

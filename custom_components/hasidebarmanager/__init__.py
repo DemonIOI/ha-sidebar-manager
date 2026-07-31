@@ -16,12 +16,15 @@ from homeassistant.core import HomeAssistant
 from .const import (
     CONF_ICON,
     CONF_REQUIRE_ADMIN,
+    CONF_SIDEBAR_BOTTOM,
     CONF_TAB_TITLE,
     CONF_URL,
     DEFAULT_ICON,
     DEFAULT_REQUIRE_ADMIN,
+    DEFAULT_SIDEBAR_BOTTOM,
     DOMAIN,
 )
+from . import custom_sidebar
 
 LOGGER = logging.getLogger(__name__)
 
@@ -149,6 +152,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     url: str = entry.data[CONF_URL]
     icon: str = entry.data.get(CONF_ICON, DEFAULT_ICON)
     require_admin: bool = entry.data.get(CONF_REQUIRE_ADMIN, DEFAULT_REQUIRE_ADMIN)
+    sidebar_bottom: bool = entry.data.get(
+        CONF_SIDEBAR_BOTTOM, DEFAULT_SIDEBAR_BOTTOM
+    )
 
     panel_name = _panel_name(entry)
 
@@ -186,7 +192,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "url": url,
         "icon": icon,
         "require_admin": require_admin,
+        "sidebar_bottom": sidebar_bottom,
     }
+
+    # Drive the bundled custom-sidebar plugin so the "bottom group" option
+    # can take effect. All best-effort: a failure here must not break the
+    # native panel registration that already succeeded above.
+    try:
+        await custom_sidebar.ensure_bundle_served(hass)
+        await custom_sidebar.register_module(hass)
+        await custom_sidebar.sync(
+            hass, list(hass.config_entries.async_entries(DOMAIN))
+        )
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("custom-sidebar integration step failed: %s", exc)
 
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
     return True
@@ -202,6 +221,23 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             async_remove_panel(hass, panel_name)
         except Exception as exc:
             LOGGER.warning("Could not remove panel %s: %s", panel_name, exc)
+
+    # Reconcile the custom-sidebar config: drop this entry from the managed
+    # order block, or remove the block entirely if this was the last entry.
+    # NB: the entry being unloaded is still in the HA registry during unload,
+    # so exclude it explicitly.
+    remaining = [
+        e for e in hass.config_entries.async_entries(DOMAIN)
+        if e.entry_id != entry.entry_id
+    ]
+    try:
+        if not remaining:
+            await custom_sidebar.remove_managed(hass)
+            await custom_sidebar.deregister_module(hass)
+        else:
+            await custom_sidebar.sync(hass, remaining)
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("custom-sidebar cleanup step failed: %s", exc)
 
     return True
 

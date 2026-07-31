@@ -6,12 +6,21 @@ CONF_ICON = "icon"
 CONF_REQUIRE_ADMIN = "require_admin"
 CONF_TEMPLATE_GROUP = "template_group"
 CONF_TEMPLATE_ITEM = "template_item"
+CONF_SIDEBAR_BOTTOM = "sidebar_bottom"
 
 DEFAULT_ICON = "mdi:link"
 DEFAULT_REQUIRE_ADMIN = True
+DEFAULT_SIDEBAR_BOTTOM = False
 
 TEMPLATE_GROUP_CUSTOM = "custom"
 TEMPLATE_GROUP_DEVTOOLS = "developer_tools"
+
+# custom-sidebar integration (bundled, Apache-2.0)
+# The plugin reads its config from this fixed path on disk (/local/ -> /config/www/).
+CS_CONFIG_FILENAME = "custom-sidebar-config.yaml"
+CS_BLOCK_KEY = "hasidebarmanager"  # extendable_configs.<key>
+CS_BUNDLE_FILENAME = "custom-sidebar-plugin.js"
+CS_BUNDLE_URL_PATH = f"/{DOMAIN}_cs/{CS_BUNDLE_FILENAME}"
 
 DEVTOOLS_TEMPLATES = {
     "state": {
