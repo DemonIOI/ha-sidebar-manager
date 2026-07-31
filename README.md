@@ -79,9 +79,16 @@
 
 ---
 
-## Лицензия
+## Благодарности и авторы
 
-MIT License. Подробности в [LICENSE](LICENSE).
+Этот проект — **вайбкод** (vibe coding): собран и доработан с помощью AI-ассистента на основе существующих открытых наработок.
+
+Огромная благодарность:
+
+- **ArnaudFeld** — оригинальный автор интеграции [ha-sidebar-manager](https://github.com/ArnaudFeld/ha-sidebar-manager), на которой основан этот форк
+- **Villhellm** — оригинальный автор плагина custom-sidebar
+- **galloween** — поддерживал форк оригинального custom-sidebar
+- **elchininet** — текущий мейнтейнер [custom-sidebar](https://github.com/elchininet/custom-sidebar), версия которого (v16.1.0, Apache-2.0) встроена в эту интеграцию
 
 ---
 ---
@@ -167,6 +174,13 @@ If you already have `custom-sidebar` installed separately, the integration detec
 
 ---
 
-## License
+## Credits
 
-MIT License. See [LICENSE](LICENSE) for details.
+This project is **vibe-coded**: assembled and refined with the help of an AI assistant based on existing open-source work.
+
+Credits and huge thanks to:
+
+- **ArnaudFeld** — original creator of the [ha-sidebar-manager](https://github.com/ArnaudFeld/ha-sidebar-manager) integration this fork is based on
+- **Villhellm** — original creator of the custom-sidebar plugin
+- **galloween** — forked the original custom-sidebar and maintained it for a while
+- **elchininet** — current maintainer of [custom-sidebar](https://github.com/elchininet/custom-sidebar), whose version (v16.1.0, Apache-2.0) is bundled in this integration
