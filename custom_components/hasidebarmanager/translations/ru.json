@@ -57,5 +57,23 @@
         }
       }
     }
+  },
+  "selector": {
+    "template_group": {
+      "options": {
+        "developer_tools": "Инструменты разработчика",
+        "custom": "Пользовательская"
+      }
+    },
+    "template_item": {
+      "options": {
+        "state": "Состояния",
+        "service": "Службы",
+        "template": "Шаблоны",
+        "event": "События",
+        "yaml": "YAML",
+        "statistics": "Статистика"
+      }
+    }
   }
 }

@@ -3,10 +3,10 @@
   "name": "HA Sidebar Manager",
   "version": "0.4.1",
   "config_flow": true,
-  "documentation": "https://github.com/arnaudfeld/ha-sidebar-manager",
-  "issue_tracker": "https://github.com/arnaudfeld/ha-sidebar-manager/issues",
+  "documentation": "https://github.com/DemonIOI/ha-sidebar-manager",
+  "issue_tracker": "https://github.com/DemonIOI/ha-sidebar-manager/issues",
   "requirements": [],
-  "codeowners": ["@ArnaudFeld"],
+  "codeowners": ["@DemonIOI"],
   "iot_class": "local_push",
   "integration_type": "service"
 }

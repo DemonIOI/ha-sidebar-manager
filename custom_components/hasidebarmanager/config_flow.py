@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import voluptuous as vol
 from homeassistant import config_entries
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers import selector
+from homeassistant.helpers.translation import async_get_translations
 
 from .const import (
     CONF_ICON,
@@ -19,29 +21,29 @@ from .const import (
     TEMPLATE_GROUP_DEVTOOLS,
 )
 
-GROUP_OPTIONS = {
-    TEMPLATE_GROUP_DEVTOOLS: "Entwicklerwerkzeuge",
-    TEMPLATE_GROUP_CUSTOM: "Benutzerdefiniert",
-}
+GROUP_OPTIONS = [TEMPLATE_GROUP_DEVTOOLS, TEMPLATE_GROUP_CUSTOM]
+DEVTOOLS_OPTIONS = list(DEVTOOLS_TEMPLATES.keys())
 
-DEVTOOLS_OPTIONS = {
-    "state": "Zustände",
-    "service": "Dienste",
-    "template": "Template",
-    "event": "Ereignisse",
-    "yaml": "YAML",
-    "statistics": "Statistiken",
-}
+
+async def _selector_labels(hass: HomeAssistant, key: str) -> dict[str, str]:
+    """Return translated labels for a selector key, keyed by option value."""
+    language = hass.config.language
+    translations = await async_get_translations(
+        hass, language, "selector", [DOMAIN], config_flow=True
+    )
+    prefix = f"component.{DOMAIN}.selector.{key}.options."
+    return {
+        opt: translations.get(f"{prefix}{opt}", opt)
+        for opt in (GROUP_OPTIONS if key == "template_group" else DEVTOOLS_OPTIONS)
+    }
 
 
 def _group_selector() -> selector.SelectSelector:
     return selector.SelectSelector(
         selector.SelectSelectorConfig(
-            options=[
-                selector.SelectOptionDict(value=key, label=label)
-                for key, label in GROUP_OPTIONS.items()
-            ],
+            options=GROUP_OPTIONS,
             mode=selector.SelectSelectorMode.LIST,
+            translation_key="template_group",
         )
     )
 
@@ -49,11 +51,9 @@ def _group_selector() -> selector.SelectSelector:
 def _devtools_selector() -> selector.SelectSelector:
     return selector.SelectSelector(
         selector.SelectSelectorConfig(
-            options=[
-                selector.SelectOptionDict(value=key, label=label)
-                for key, label in DEVTOOLS_OPTIONS.items()
-            ],
+            options=DEVTOOLS_OPTIONS,
             mode=selector.SelectSelectorMode.LIST,
+            translation_key="template_item",
         )
     )
 
@@ -130,7 +130,8 @@ class HASidebarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             key = user_input[CONF_TEMPLATE_ITEM]
             template = DEVTOOLS_TEMPLATES[key]
-            title = user_input.get(CONF_TAB_TITLE, "").strip() or DEVTOOLS_OPTIONS[key]
+            labels = await _selector_labels(self.hass, "template_item")
+            title = user_input.get(CONF_TAB_TITLE, "").strip() or labels[key]
             icon = user_input.get(CONF_ICON, template["icon"])
             require_admin = user_input.get(
                 CONF_REQUIRE_ADMIN,
@@ -211,7 +212,8 @@ class HASidebarManagerOptionsFlow(config_entries.OptionsFlow):
         if user_input is not None:
             key = user_input[CONF_TEMPLATE_ITEM]
             template = DEVTOOLS_TEMPLATES[key]
-            title = user_input.get(CONF_TAB_TITLE, "").strip() or DEVTOOLS_OPTIONS[key]
+            labels = await _selector_labels(self.hass, "template_item")
+            title = user_input.get(CONF_TAB_TITLE, "").strip() or labels[key]
             icon = user_input.get(CONF_ICON, template["icon"])
             require_admin = user_input.get(
                 CONF_REQUIRE_ADMIN,

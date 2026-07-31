@@ -57,5 +57,23 @@
         }
       }
     }
+  },
+  "selector": {
+    "template_group": {
+      "options": {
+        "developer_tools": "Entwicklerwerkzeuge",
+        "custom": "Benutzerdefiniert"
+      }
+    },
+    "template_item": {
+      "options": {
+        "state": "Zustände",
+        "service": "Dienste",
+        "template": "Template",
+        "event": "Ereignisse",
+        "yaml": "YAML",
+        "statistics": "Statistiken"
+      }
+    }
   }
 }

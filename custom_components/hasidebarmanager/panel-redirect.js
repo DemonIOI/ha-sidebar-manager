@@ -16,7 +16,7 @@ class HaSidebarManagerRedirect extends HTMLElement {
   _redirect() {
     const target = this._target;
     if (!target) {
-      this.innerHTML = "<p style='padding:1em;font-family:sans-serif'>Keine Ziel-URL konfiguriert.</p>";
+      this.innerHTML = "<p style='padding:1em;font-family:sans-serif'>No target URL configured.</p>";
       return;
     }
 

@@ -57,5 +57,23 @@
         }
       }
     }
+  },
+  "selector": {
+    "template_group": {
+      "options": {
+        "developer_tools": "Razvojni alati",
+        "custom": "Prilagođeno"
+      }
+    },
+    "template_item": {
+      "options": {
+        "state": "Stanja",
+        "service": "Usluge",
+        "template": "Predložak",
+        "event": "Događaji",
+        "yaml": "YAML",
+        "statistics": "Statistika"
+      }
+    }
   }
 }
