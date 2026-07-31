@@ -6,7 +6,7 @@
 
 Пользовательская интеграция Home Assistant, позволяющая добавлять любые внутренние страницы HA в качестве собственных записей в боковой панели. Редактирование YAML не требуется — всё настраивается через интерфейс HA.
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=arnaudfeld&repository=ha-sidebar-manager&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DemonIOI&repository=ha-sidebar-manager&category=integration)
 
 ---
 
@@ -29,7 +29,7 @@
 ### Ручная установка через HACS
 1. Открыть HACS
 2. Нажать на три точки в правом верхнем углу и выбрать «Пользовательские репозитории»
-3. Ввести `https://github.com/arnaudfeld/ha-sidebar-manager`, выбрать категорию «Интеграция» и добавить
+3. Ввести `https://github.com/DemonIOI/ha-sidebar-manager`, выбрать категорию «Интеграция» и добавить
 4. Найти «HA Sidebar Manager» в HACS и установить
 5. Перезапустить Home Assistant
 
@@ -78,7 +78,7 @@ MIT License. Подробности в [LICENSE](LICENSE).
 
 A custom Home Assistant integration that lets you add any internal HA page as its own entry in the sidebar. No YAML editing required, everything is configured through the HA interface.
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=arnaudfeld&repository=ha-sidebar-manager&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DemonIOI&repository=ha-sidebar-manager&category=integration)
 
 ---
 
@@ -101,7 +101,7 @@ Click the button above and follow the instructions in Home Assistant.
 ### Manual HACS installation
 1. Open HACS
 2. Click the three dots in the top right and select "Custom repositories"
-3. Enter `https://github.com/arnaudfeld/ha-sidebar-manager`, select category "Integration" and add it
+3. Enter `https://github.com/DemonIOI/ha-sidebar-manager`, select category "Integration" and add it
 4. Search for "HA Sidebar Manager" in HACS and install it
 5. Restart Home Assistant
 
