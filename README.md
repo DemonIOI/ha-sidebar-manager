@@ -64,11 +64,11 @@ By default HA places every custom entry in the **upper** sidebar group — the l
 
 Each entry has a **"Show in bottom group"** toggle — turn it on and the entry moves into the bottom group:
 
-![Where to enable "Show in bottom group"](docs/sidebar-bottom-toggle.png)
+![Where to enable the bottom-group toggle](docs/sidebar-bottom-toggle.png)
 
 Here is how the icon looks in the system area of the sidebar:
 
-![Icon in the bottom (system) group](docs/sidebar-bottom-group.png)
+![Bottom group icon](docs/sidebar-bottom-group.png)
 
 To make it work, the integration automatically:
 - loads the bundled [custom-sidebar](https://github.com/elchininet/custom-sidebar) plugin (Apache-2.0, bundled — no separate install);
