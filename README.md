@@ -78,6 +78,8 @@
 
 Если у вас уже установлен `custom-sidebar` отдельно — интеграция обнаружит это и не будет подгружать свою копию, конфликт исключён. В safe mode HA отключает extra-модули, поэтому фича временно не работает (как и весь `custom-sidebar`).
 
+> ⚠️ Фича работает только в веб-интерфейсе Home Assistant. В мобильном приложении HA (Companion App) перенос в нижний блок пока **не работает** — там иконки остаются в верхней группе.
+
 ---
 
 ## Примечания
@@ -182,6 +184,8 @@ To make it work, the integration automatically:
 No `configuration.yaml` edits are required — everything works out of the box after installing the integration and restarting HA.
 
 If you already have `custom-sidebar` installed separately, the integration detects it and skips its own copy — no conflict. In HA safe mode extra modules are disabled, so the feature is temporarily inactive (as is `custom-sidebar` itself).
+
+> ⚠️ The feature only works in the Home Assistant web interface. In the HA mobile app (Companion App), moving entries to the bottom group is **not supported yet** — icons stay in the upper group there.
 
 ---
 
