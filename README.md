@@ -76,6 +76,8 @@ To make it work, the integration automatically:
 
 No `configuration.yaml` edits are required — everything works out of the box after installing the integration and restarting HA.
 
+> 💡 After toggling **"Show in bottom group"** on or off (or moving an entry from the bottom back to the top), **refresh the page** in your browser for the change to take effect — the sidebar is re-rendered on page load.
+
 If you already have `custom-sidebar` installed separately, the integration detects it and skips its own copy — no conflict. In HA safe mode extra modules are disabled, so the feature is temporarily inactive (as is `custom-sidebar` itself).
 
 > ⚠️ The feature only works in the Home Assistant web interface. In the HA mobile app (Companion App), moving entries to the bottom group is **not supported yet** — icons stay in the upper group there.
