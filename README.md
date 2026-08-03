@@ -2,7 +2,7 @@
 
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.5%2B-blue.svg)
-![Version](https://img.shields.io/github/manifest-json/v/DemonIOI/ha-sidebar-manager?color=orange&label=version)
+![Version](https://img.shields.io/github/v/release/DemonIOI/ha-sidebar-manager?include_prereleases&color=orange&label=version)
 
 A custom Home Assistant integration that lets you add any internal HA page as its own entry in the sidebar. No YAML editing required, everything is configured through the HA interface.
 
