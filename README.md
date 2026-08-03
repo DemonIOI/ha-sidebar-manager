@@ -6,6 +6,8 @@
 
 Пользовательская интеграция Home Assistant, позволяющая добавлять любые внутренние страницы HA в качестве собственных записей в боковой панели. Редактирование YAML не требуется — всё настраивается через интерфейс HA.
 
+> **Что добавлено в этом форке:** выполнен перевод на русский язык и добавлена функция назначения иконок в верхнюю или нижнюю группу боковой панели.
+
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DemonIOI&repository=ha-sidebar-manager&category=integration)
 
 ---
@@ -60,11 +62,19 @@
 
 По умолчанию HA помещает все пользовательские записи в **верхнюю** группу боковой панели — нижний «Системный блок» (Настройки, Уведомления, Профиль) зарезервирован HA и недоступен через нативный API.
 
-В настройках каждой записи есть переключатель **«Показывать в нижнем блоке»**. Чтобы он работал, интеграция автоматически:
+В настройках каждой записи есть переключатель **«Показывать в нижнем блоке»** — включите его, и запись переедет в нижний блок:
+
+![Где включить «Показывать в нижнем блоке»](docs/sidebar-bottom-toggle.png)
+
+Так иконка выглядит в системной области боковой панели:
+
+![Иконка в нижнем (системном) блоке](docs/sidebar-bottom-group.png)
+
+Чтобы фича работала, интеграция автоматически:
 - подгружает встроенный плагин [custom-sidebar](https://github.com/elchininet/custom-sidebar) (Apache-2.0, встроен в интеграцию — отдельная установка не требуется);
 - поддерживает управляемый блок `extendable_configs.hasidebarmanager` в файле `/config/www/custom-sidebar-config.yaml` (править вручную не нужно).
 
-При включении переключателя запись переносится в нижний блок. Никаких правок `configuration.yaml` не требуется — всё работает «из коробки» после установки интеграции и перезапуска HA.
+Никаких правок `configuration.yaml` не требуется — всё работает «из коробки» после установки интеграции и перезапуска HA.
 
 Если у вас уже установлен `custom-sidebar` отдельно — интеграция обнаружит это и не будет подгружать свою копию, конфликт исключён. В safe mode HA отключает extra-модули, поэтому фича временно не работает (как и весь `custom-sidebar`).
 
@@ -100,6 +110,8 @@
 ![Version](https://img.shields.io/badge/Version-0.4.1-green.svg)
 
 A custom Home Assistant integration that lets you add any internal HA page as its own entry in the sidebar. No YAML editing required, everything is configured through the HA interface.
+
+> **Added in this fork:** Russian translation and a feature to place icons in the upper or bottom sidebar group.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DemonIOI&repository=ha-sidebar-manager&category=integration)
 
@@ -155,11 +167,19 @@ Each entry will appear in the sidebar immediately. To edit, click "Configure" on
 
 By default HA places every custom entry in the **upper** sidebar group — the lower "system" block (Settings, Notifications, Profile) is reserved by HA and not reachable through the native API.
 
-Each entry has a **"Show in bottom group"** toggle. To make it work, the integration automatically:
+Each entry has a **"Show in bottom group"** toggle — turn it on and the entry moves into the bottom group:
+
+![Where to enable "Show in bottom group"](docs/sidebar-bottom-toggle.png)
+
+Here is how the icon looks in the system area of the sidebar:
+
+![Icon in the bottom (system) group](docs/sidebar-bottom-group.png)
+
+To make it work, the integration automatically:
 - loads the bundled [custom-sidebar](https://github.com/elchininet/custom-sidebar) plugin (Apache-2.0, bundled — no separate install);
 - maintains a managed `extendable_configs.hasidebarmanager` block in `/config/www/custom-sidebar-config.yaml` (no manual editing).
 
-Turning the toggle on moves the entry into the bottom group. No `configuration.yaml` edits are required — everything works out of the box after installing the integration and restarting HA.
+No `configuration.yaml` edits are required — everything works out of the box after installing the integration and restarting HA.
 
 If you already have `custom-sidebar` installed separately, the integration detects it and skips its own copy — no conflict. In HA safe mode extra modules are disabled, so the feature is temporarily inactive (as is `custom-sidebar` itself).
 
