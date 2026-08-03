@@ -1,6 +1,6 @@
 {
   "domain": "hasidebarmanager",
-  "name": "HA Sidebar Manager",
+  "name": "Sidebar+",
   "version": "0.4.1b",
   "config_flow": true,
   "documentation": "https://github.com/DemonIOI/ha-sidebar-manager",

@@ -147,7 +147,7 @@ def _panel_name(entry: ConfigEntry) -> str:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up HA Sidebar Manager from a config entry."""
+    """Set up Sidebar+ from a config entry."""
     tab_title: str = entry.data[CONF_TAB_TITLE]
     url: str = entry.data[CONF_URL]
     icon: str = entry.data.get(CONF_ICON, DEFAULT_ICON)

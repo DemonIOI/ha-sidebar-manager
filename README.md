@@ -1,8 +1,8 @@
-# HA Sidebar Manager
+# Sidebar+
 
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.5%2B-blue.svg)
-![Version](https://img.shields.io/badge/Version-0.4.1b--beta-orange.svg)
+![Version](https://img.shields.io/github/manifest-json/v/DemonIOI/ha-sidebar-manager?color=orange&label=version)
 
 A custom Home Assistant integration that lets you add any internal HA page as its own entry in the sidebar. No YAML editing required, everything is configured through the HA interface.
 
@@ -33,7 +33,7 @@ Click the button above and follow the instructions in Home Assistant.
 1. Open HACS
 2. Click the three dots in the top right and select "Custom repositories"
 3. Enter `https://github.com/DemonIOI/ha-sidebar-manager`, select category "Integration" and add it
-4. Search for "HA Sidebar Manager" in HACS and install it
+4. Search for "Sidebar+" in HACS and install it
 5. Restart Home Assistant
 
 ---
@@ -49,7 +49,7 @@ Click the button above and follow the instructions in Home Assistant.
 ## Setup
 
 1. In Home Assistant go to "Settings" > "Devices and Services"
-2. Click "Add Integration" and search for "HA Sidebar Manager"
+2. Click "Add Integration" and search for "Sidebar+"
 3. Select entry type: Developer Tools or Custom
 4. Set title, icon and target URL
 5. Save
